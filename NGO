@@ -1,0 +1,297 @@
+/* =========================
+   CATALYST - MVP PLATFORM
+   Next.js + Tailwind (Black/White Minimalist)
+   ========================= */
+
+/* -------------------------
+   DATA
+-------------------------- */
+
+const missions = [
+  {
+    id: 1,
+    title: "Food Security Initiative",
+    description: "Help reduce food waste and support local food banks.",
+  },
+  {
+    id: 2,
+    title: "Mental Health Awareness",
+    description: "Create campaigns to support student wellbeing.",
+  },
+  {
+    id: 3,
+    title: "Green Schools Project",
+    description: "Design sustainability improvements for schools.",
+  },
+];
+
+/* -------------------------
+   NAVBAR
+-------------------------- */
+
+function Navbar() {
+  return (
+    <nav style={styles.nav}>
+      <div style={styles.navInner}>
+        <div style={styles.logo}>CATALYST</div>
+
+        <div style={styles.links}>
+          <a href="#missions" style={styles.link}>Missions</a>
+          <a href="#dashboard" style={styles.link}>Dashboard</a>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+/* -------------------------
+   BUTTON
+-------------------------- */
+
+function Button({ children }: { children: any }) {
+  return <button style={styles.button}>{children}</button>;
+}
+
+/* -------------------------
+   MISSION CARD
+-------------------------- */
+
+function MissionCard({ title, description }: any) {
+  return (
+    <div style={styles.card}>
+      <h3 style={styles.cardTitle}>{title}</h3>
+      <p style={styles.cardText}>{description}</p>
+      <Button>Join Mission</Button>
+    </div>
+  );
+}
+
+/* -------------------------
+   LANDING PAGE
+-------------------------- */
+
+function Landing() {
+  return (
+    <div style={styles.hero}>
+      <h1 style={styles.title}>Become the Catalyst</h1>
+
+      <p style={styles.subtitle}>
+        A student movement where young people build real projects, solve real
+        problems, and create real impact.
+      </p>
+
+      <div style={styles.heroButtons}>
+        <Button>Join Network</Button>
+        <Button>Explore Missions</Button>
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------
+   DASHBOARD
+-------------------------- */
+
+function Dashboard() {
+  return (
+    <section id="dashboard" style={styles.section}>
+      <h2 style={styles.sectionTitle}>Your Catalyst Profile</h2>
+
+      <div style={styles.grid}>
+        <div style={styles.statBox}>
+          <p style={styles.statLabel}>Impact Points</p>
+          <h3 style={styles.statValue}>120</h3>
+        </div>
+
+        <div style={styles.statBox}>
+          <p style={styles.statLabel}>Active Missions</p>
+          <h3 style={styles.statValue}>2</h3>
+        </div>
+
+        <div style={styles.statBox}>
+          <p style={styles.statLabel}>Badges Earned</p>
+          <h3 style={styles.statValue}>3</h3>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------
+   MISSIONS SECTION
+-------------------------- */
+
+function Missions() {
+  return (
+    <section id="missions" style={styles.section}>
+      <h2 style={styles.sectionTitle}>Active Missions</h2>
+
+      <p style={styles.subtitleSmall}>
+        Join real-world projects and create impact in your community.
+      </p>
+
+      <div style={styles.missionGrid}>
+        {missions.map((m) => (
+          <MissionCard
+            key={m.id}
+            title={m.title}
+            description={m.description}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------
+   APP ROOT
+-------------------------- */
+
+export default function App() {
+  return (
+    <div style={styles.body}>
+      <Navbar />
+      <Landing />
+      <Missions />
+      <Dashboard />
+    </div>
+  );
+}
+
+/* -------------------------
+   STYLES (BLACK / WHITE MINIMALISM)
+-------------------------- */
+
+const styles: any = {
+  body: {
+    backgroundColor: "#000",
+    color: "#fff",
+    fontFamily: "Arial, sans-serif",
+  },
+
+  nav: {
+    borderBottom: "1px solid #222",
+    padding: "16px 0",
+  },
+
+  navInner: {
+    maxWidth: "900px",
+    margin: "0 auto",
+    display: "flex",
+    justifyContent: "space-between",
+    padding: "0 20px",
+  },
+
+  logo: {
+    fontWeight: "bold",
+    letterSpacing: "4px",
+  },
+
+  links: {
+    display: "flex",
+    gap: "20px",
+  },
+
+  link: {
+    color: "#aaa",
+    textDecoration: "none",
+    fontSize: "14px",
+  },
+
+  hero: {
+    textAlign: "center",
+    padding: "100px 20px",
+  },
+
+  title: {
+    fontSize: "48px",
+    fontWeight: "bold",
+  },
+
+  subtitle: {
+    marginTop: "20px",
+    color: "#aaa",
+    maxWidth: "600px",
+    marginLeft: "auto",
+    marginRight: "auto",
+  },
+
+  subtitleSmall: {
+    color: "#aaa",
+    marginTop: "10px",
+  },
+
+  heroButtons: {
+    marginTop: "30px",
+    display: "flex",
+    justifyContent: "center",
+    gap: "10px",
+  },
+
+  button: {
+    padding: "10px 18px",
+    borderRadius: "999px",
+    border: "1px solid #444",
+    backgroundColor: "transparent",
+    color: "#fff",
+    cursor: "pointer",
+  },
+
+  section: {
+    padding: "80px 20px",
+    maxWidth: "900px",
+    margin: "0 auto",
+  },
+
+  sectionTitle: {
+    fontSize: "28px",
+    fontWeight: "bold",
+  },
+
+  grid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+    gap: "20px",
+    marginTop: "30px",
+  },
+
+  statBox: {
+    border: "1px solid #222",
+    padding: "20px",
+    borderRadius: "12px",
+  },
+
+  statLabel: {
+    color: "#888",
+    fontSize: "14px",
+  },
+
+  statValue: {
+    fontSize: "28px",
+    marginTop: "10px",
+  },
+
+  missionGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+    gap: "20px",
+    marginTop: "30px",
+  },
+
+  card: {
+    border: "1px solid #222",
+    padding: "20px",
+    borderRadius: "12px",
+  },
+
+  cardTitle: {
+    fontSize: "18px",
+    fontWeight: "bold",
+  },
+
+  cardText: {
+    color: "#aaa",
+    marginTop: "10px",
+    marginBottom: "20px",
+  },
+};
